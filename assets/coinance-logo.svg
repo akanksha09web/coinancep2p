@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">Coinance logo</title>
+  <desc id="desc">A premium Coinance mark with a gold coin, CN monogram, and exchange arrows.</desc>
+  <defs>
+    <linearGradient id="tile" x1="38" x2="282" y1="26" y2="294" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="0.55" stop-color="#102c55"/>
+      <stop offset="1" stop-color="#07111f"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="80" x2="240" y1="72" y2="246" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff1a8"/>
+      <stop offset="0.48" stop-color="#f3bd1a"/>
+      <stop offset="1" stop-color="#d88913"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="70" x2="250" y1="70" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#41e7b0"/>
+      <stop offset="1" stop-color="#1b72ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="15" flood-color="#020817" flood-opacity=".34"/>
+    </filter>
+  </defs>
+  <rect x="20" y="20" width="280" height="280" rx="78" fill="url(#tile)"/>
+  <path d="M58 247 253 52M222 286 287 221M34 97 99 32" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".06"/>
+  <circle cx="160" cy="160" r="92" fill="url(#coin)" filter="url(#shadow)"/>
+  <circle cx="160" cy="160" r="73" fill="none" stroke="#fff6c5" stroke-width="8" opacity=".55"/>
+  <path d="M115 205V115h28l43 52v-52h30v90h-28l-43-52v52z" fill="#07111f"/>
+  <path d="M104 139c11-25 37-42 68-39 19 2 36 10 48 23" fill="none" stroke="#07111f" stroke-width="18" stroke-linecap="round" opacity=".18"/>
+  <path d="M86 166c0-48 39-88 88-88 25 0 48 10 64 27" fill="none" stroke="url(#mint)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M238 105h-40l22 28z" fill="#41e7b0"/>
+  <path d="M234 154c3 49-34 91-83 94-27 2-52-8-70-27" fill="none" stroke="#fff1a8" stroke-width="16" stroke-linecap="round"/>
+  <path d="M81 221h40l-22-28z" fill="#fff1a8"/>
+  <circle cx="226" cy="228" r="18" fill="#41e7b0"/>
+  <circle cx="95" cy="92" r="14" fill="#fff1a8"/>
+</svg>

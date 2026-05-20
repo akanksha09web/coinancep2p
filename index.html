@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Coinance P2P</title>
+    <meta
+      name="description"
+      content="Coinance mobile-first P2P crypto marketplace with OTP login, Google login, orders, wallet, and profile screens."
+    >
+    <link rel="icon" href="assets/coinance-mark.gif?v=animated-logo" type="image/gif">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="view app-screen is-active" id="marketView" aria-labelledby="marketTitle">
+        <header class="home-header">
+          <a class="brand" href="#market" data-view-link="market" aria-label="Coinance home">
+            <img class="brand-gif" src="assets/coinance-mark.gif?v=animated-logo" alt="Coinance">
+            <strong>Coinance</strong>
+          </a>
+          <div class="home-actions">
+            <button class="wallet-header-button" type="button" data-view-link="login" id="homeLoginAction" aria-label="Log in to open wallet">
+              <span class="header-wallet-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </header>
+
+        <section class="trade-panel" aria-label="Trade controls">
+          <div class="trade-panel-head">
+            <div>
+              <p>P2P Market</p>
+              <h1 id="marketTitle">Trade with local merchants</h1>
+            </div>
+            <button class="post-ad-chip" type="button" id="marketPostAd">Post Ad</button>
+          </div>
+
+          <div class="mobile-segment" role="group" aria-label="Trade side">
+            <button type="button" class="seg-btn is-active" data-side="BUY">Buy</button>
+            <button type="button" class="seg-btn" data-side="SELL">Sell</button>
+          </div>
+
+          <div class="market-picker-row" aria-label="Coin and currency">
+            <div class="market-picker">
+              <span>Coin</span>
+              <button class="market-picker-trigger" type="button" id="assetPickerButton" data-picker-type="asset"></button>
+              <select class="sr-only" id="assetSelect" tabindex="-1" aria-hidden="true"></select>
+            </div>
+            <div class="market-picker">
+              <span>Currency</span>
+              <button class="market-picker-trigger" type="button" id="countryPickerButton" data-picker-type="country"></button>
+              <select class="sr-only" id="globalCountry" tabindex="-1" aria-hidden="true"></select>
+            </div>
+          </div>
+
+          <label class="sr-only" for="sortSelect">Sort offers</label>
+          <select id="sortSelect" class="sort-hidden">
+            <option value="price">Best rate</option>
+            <option value="completion">Most trusted</option>
+            <option value="speed">Most trades</option>
+            <option value="available">Most available</option>
+          </select>
+        </section>
+
+        <section class="ad-section" aria-label="Merchant offers">
+          <div class="section-title">
+            <div>
+              <h2><span class="live-dot"></span>Live Market</h2>
+            </div>
+            <button class="market-tune-button" type="button" id="quickFilterButton" aria-label="Filter offers">
+              <span class="slider-icon"></span>
+              Filter
+            </button>
+          </div>
+          <div class="mobile-ad-list" id="adRows"></div>
+          <div class="empty-state" id="emptyState" hidden>No matching ads for this filter.</div>
+        </section>
+
+        <div class="market-hidden-data" hidden>
+          <select id="currencySelect"></select>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Main navigation">
+          <button class="active" type="button" data-view-link="market"><span class="nav-icon p2p-icon"></span>P2P</button>
+          <button type="button" data-view-link="orders"><span class="nav-icon orders-icon"></span>Orders</button>
+          <button type="button" data-view-link="wallet"><span class="nav-icon wallet-icon"></span>Wallet</button>
+          <button type="button" data-view-link="profile"><span class="nav-icon profile-icon"></span>Profile</button>
+        </nav>
+      </section>
+
+      <section class="view app-screen auth-screen" id="loginView" aria-labelledby="loginTitle">
+        <header class="simple-header">
+          <button class="close-button" type="button" data-view-link="market" aria-label="Close login"></button>
+          <span>Coinance account</span>
+        </header>
+        <section class="auth-content">
+          <h1 class="sr-only" id="loginTitle">Login or sign up</h1>
+          <div class="auth-choice-title">
+            <span>Login or Sign up</span>
+            <small>Use OTP or Google</small>
+          </div>
+          <div class="auth-methods" role="group" aria-label="Login method">
+            <button class="active" type="button" id="loginEmailMode"><span class="mail-mark"></span>Email</button>
+            <button type="button" id="loginPhoneMode"><span class="phone-mini-mark"></span>Phone</button>
+          </div>
+          <label class="auth-field">
+            <span id="loginInputLabel">Email address</span>
+            <input id="loginPhone" inputmode="email" autocomplete="username" placeholder="Enter your email">
+          </label>
+          <button class="auth-primary" type="button" id="loginContinue">Continue</button>
+          <div class="auth-divider"><span></span><strong>or</strong><span></span></div>
+          <button class="auth-secondary" type="button" id="googleLogin">
+            <span class="google-g">G</span>
+            Continue with Google
+          </button>
+          <button type="button" id="createAccount" hidden></button>
+        </section>
+      </section>
+
+      <section class="view app-screen" id="ordersView" aria-labelledby="ordersTitle">
+        <header class="page-header">
+          <div>
+            <p>Activity</p>
+            <h1 id="ordersTitle">Orders</h1>
+          </div>
+          <button class="icon-button" type="button" aria-label="Search orders"><span class="search-icon"></span></button>
+        </header>
+        <div class="order-tabs">
+          <button class="active" type="button">Ongoing</button>
+          <button type="button">Fulfilled</button>
+        </div>
+        <div class="status-tabs">
+          <button class="active" type="button">All</button>
+          <button type="button">Completed</button>
+          <button type="button">Canceled</button>
+          <button type="button">Appeal</button>
+        </div>
+        <section class="orders-list" id="ordersList"></section>
+        <span class="sr-only" id="orderCount">0 open</span>
+        <nav class="bottom-nav" aria-label="Main navigation">
+          <button type="button" data-view-link="market"><span class="nav-icon p2p-icon"></span>P2P</button>
+          <button class="active" type="button" data-view-link="orders"><span class="nav-icon orders-icon"></span>Orders</button>
+          <button type="button" data-view-link="wallet"><span class="nav-icon wallet-icon"></span>Wallet</button>
+          <button type="button" data-view-link="profile"><span class="nav-icon profile-icon"></span>Profile</button>
+        </nav>
+      </section>
+
+      <section class="view app-screen order-chat-screen" id="orderChatView" aria-labelledby="chatTitle">
+        <header class="page-header chat-header">
+          <button class="icon-button" type="button" data-view-link="orders" aria-label="Back to orders"><span class="back-icon"></span></button>
+          <div>
+            <p id="chatSubtitle">P2P order chat</p>
+            <h1 id="chatTitle">Order Chat</h1>
+          </div>
+        </header>
+        <section class="chat-order-summary" id="chatOrderSummary"></section>
+        <section class="chat-messages" id="chatMessages" aria-live="polite"></section>
+        <form class="chat-composer" id="chatComposer">
+          <input id="chatInput" type="text" autocomplete="off" placeholder="Type a message">
+          <button class="primary-action" type="submit" id="sendChatMessage">Send</button>
+        </form>
+      </section>
+
+      <section class="view app-screen" id="walletView" aria-labelledby="walletTitle">
+        <header class="page-header">
+          <div>
+            <p>Funds</p>
+            <h1 id="walletTitle">Wallet</h1>
+          </div>
+          <button class="ghost-button" type="button" id="walletRefresh">Refresh</button>
+        </header>
+        <section class="wallet-summary">
+          <div class="wallet-summary-top">
+            <span>Total balance</span>
+            <b>USDT + USDC</b>
+          </div>
+          <div class="wallet-summary-main">
+            <strong id="walletTotalValue">$0.00</strong>
+            <small>Withdrawable and hold combined</small>
+          </div>
+          <div class="wallet-summary-stats">
+            <div class="wallet-stat-card is-withdrawable">
+              <span>Withdrawable</span>
+              <b id="walletWithdrawableValue">$0.00</b>
+            </div>
+            <div class="wallet-stat-card is-hold">
+              <span>Hold</span>
+              <b id="walletPendingValue">$0.00</b>
+            </div>
+          </div>
+        </section>
+        <section class="wallet-assets-panel" aria-label="Wallet assets">
+          <div class="wallet-section-title">
+            <span>Assets</span>
+            <b>2 coins</b>
+          </div>
+          <section class="balance-grid" id="walletBalances"></section>
+        </section>
+        <section class="wallet-action-dock" aria-label="Wallet actions">
+          <button class="wallet-action-card deposit-action" type="button" data-view-link="deposit">
+            <span class="wallet-action-icon png-action-icon"><img src="assets/deposit-action.png" alt=""></span>
+            <strong>Deposit</strong>
+            <small>Add crypto to Coinance</small>
+          </button>
+          <button class="wallet-action-card withdraw-action" type="button" data-view-link="withdraw">
+            <span class="wallet-action-icon png-action-icon"><img src="assets/withdraw-action.png" alt=""></span>
+            <strong>Withdraw</strong>
+            <small>Withdraw to your wallet</small>
+          </button>
+        </section>
+        <nav class="bottom-nav" aria-label="Main navigation">
+          <button type="button" data-view-link="market"><span class="nav-icon p2p-icon"></span>P2P</button>
+          <button type="button" data-view-link="orders"><span class="nav-icon orders-icon"></span>Orders</button>
+          <button class="active" type="button" data-view-link="wallet"><span class="nav-icon wallet-icon"></span>Wallet</button>
+          <button type="button" data-view-link="profile"><span class="nav-icon profile-icon"></span>Profile</button>
+        </nav>
+      </section>
+
+      <section class="view app-screen" id="depositView" aria-labelledby="depositTitle">
+        <header class="page-header">
+          <button class="icon-button" type="button" data-view-link="wallet" aria-label="Back to wallet"><span class="back-icon"></span></button>
+          <div>
+            <p>Deposit</p>
+            <h1 id="depositTitle">Add crypto</h1>
+          </div>
+          <button class="ghost-button" type="button" data-view-link="wallet">Wallet</button>
+        </header>
+        <section class="wallet-panel wallet-flow-card">
+          <div class="section-title">
+            <div>
+              <p>Deposit</p>
+              <h2>Coinance app address</h2>
+            </div>
+          </div>
+          <div class="wallet-form-grid">
+            <label class="filter-field">
+              <span>Currency</span>
+              <select id="depositAsset"></select>
+            </label>
+            <label class="filter-field">
+              <span>Network</span>
+              <select id="depositNetwork"></select>
+            </label>
+          </div>
+          <div class="address-box">
+            <span id="depositNetworkLabel">BEP20 address</span>
+            <strong id="depositAddress"></strong>
+          </div>
+          <div class="wallet-note">Send only the selected currency on the selected network. Backend verification will credit the balance after confirmations.</div>
+          <div class="wallet-form-grid">
+            <label class="filter-field">
+              <span>Amount sent</span>
+              <input id="depositAmount" type="number" min="0" step="0.01" placeholder="0.00">
+            </label>
+            <button class="primary-action" type="button" id="submitDeposit">Submit deposit proof</button>
+          </div>
+        </section>
+        <section class="wallet-panel">
+          <div class="section-title">
+            <div>
+              <p>History</p>
+              <h2>Deposit history</h2>
+            </div>
+          </div>
+          <div class="history-list" id="depositHistory"></div>
+        </section>
+        <nav class="bottom-nav" aria-label="Main navigation">
+          <button type="button" data-view-link="market"><span class="nav-icon p2p-icon"></span>P2P</button>
+          <button type="button" data-view-link="orders"><span class="nav-icon orders-icon"></span>Orders</button>
+          <button class="active" type="button" data-view-link="wallet"><span class="nav-icon wallet-icon"></span>Wallet</button>
+          <button type="button" data-view-link="profile"><span class="nav-icon profile-icon"></span>Profile</button>
+        </nav>
+      </section>
+
+      <section class="view app-screen" id="withdrawView" aria-labelledby="withdrawTitle">
+        <header class="page-header">
+          <button class="icon-button" type="button" data-view-link="wallet" aria-label="Back to wallet"><span class="back-icon"></span></button>
+          <div>
+            <p>Withdraw</p>
+            <h1 id="withdrawTitle">Withdraw crypto</h1>
+          </div>
+          <button class="ghost-button" type="button" data-view-link="wallet">Wallet</button>
+        </header>
+        <section class="wallet-panel wallet-flow-card">
+          <div class="section-title">
+            <div>
+              <p>Withdraw</p>
+              <h2>Send to your wallet</h2>
+            </div>
+          </div>
+          <div class="wallet-form-grid">
+            <label class="filter-field">
+              <span>Currency</span>
+              <select id="withdrawAsset"></select>
+            </label>
+            <label class="filter-field">
+              <span>Network</span>
+              <select id="withdrawNetwork"></select>
+            </label>
+          </div>
+          <label class="filter-field">
+            <span>Your wallet address</span>
+            <input id="withdrawAddress" placeholder="Paste your wallet address">
+          </label>
+          <div class="wallet-form-grid">
+            <label class="filter-field">
+              <span>Amount</span>
+              <input id="withdrawAmount" type="number" min="0" step="0.01" placeholder="0.00">
+            </label>
+            <button class="primary-action" type="button" id="submitWithdraw">Withdraw</button>
+          </div>
+        </section>
+        <section class="wallet-panel">
+          <div class="section-title">
+            <div>
+              <p>History</p>
+              <h2>Withdraw history</h2>
+            </div>
+          </div>
+          <div class="history-list" id="withdrawHistory"></div>
+        </section>
+        <nav class="bottom-nav" aria-label="Main navigation">
+          <button type="button" data-view-link="market"><span class="nav-icon p2p-icon"></span>P2P</button>
+          <button type="button" data-view-link="orders"><span class="nav-icon orders-icon"></span>Orders</button>
+          <button class="active" type="button" data-view-link="wallet"><span class="nav-icon wallet-icon"></span>Wallet</button>
+          <button type="button" data-view-link="profile"><span class="nav-icon profile-icon"></span>Profile</button>
+        </nav>
+      </section>
+
+      <section class="view app-screen" id="profileView" aria-labelledby="profileTitle">
+        <header class="page-header">
+          <div>
+            <p>Account</p>
+            <h1>Profile</h1>
+          </div>
+          <button class="ghost-button security-action" type="button" id="profileLoginAction">Security</button>
+        </header>
+        <section class="profile-card profile-hero">
+          <button class="profile-avatar" type="button" id="profileAvatar" aria-label="Profile avatar">U</button>
+          <div class="profile-copy">
+            <div class="profile-name-row">
+              <h2 id="profileTitle">User89866</h2>
+              <button class="username-edit-button" type="button" id="usernameEditAction" aria-label="Edit username"></button>
+            </div>
+            <p id="profileSubtitle">Regular user</p>
+            <div class="verify-row">
+              <span>Email</span>
+              <span>SMS</span>
+              <span>Verified</span>
+            </div>
+          </div>
+        </section>
+        <section class="profile-stats">
+          <div><strong>0</strong><span>30d Trades</span></div>
+          <div><strong>0.00%</strong><span>Success</span></div>
+          <div><strong>0.00 m</strong><span>Release time</span></div>
+          <div><strong>0.00 m</strong><span>Pay time</span></div>
+        </section>
+        <section class="service-grid" aria-label="Account shortcuts">
+          <button type="button"><span class="service-icon merchant-service"></span><strong>Merchant</strong><small>Review</small></button>
+          <button type="button"><span class="service-icon payment-service"></span><strong>Payment</strong><small>Methods</small></button>
+          <button type="button"><span class="service-icon security-service"></span><strong>Security</strong><small>Restrictions</small></button>
+        </section>
+        <section class="profile-menu">
+          <button type="button"><span class="menu-icon feedback-menu" aria-hidden="true"></span><span class="menu-label">Feedback</span><strong class="menu-value">0</strong></button>
+          <button type="button"><span class="menu-icon payment-menu" aria-hidden="true"></span><span class="menu-label">Payment methods</span><strong class="menu-value">0</strong></button>
+          <button type="button"><span class="menu-icon merchant-menu" aria-hidden="true"></span><span class="menu-label">Merchant application</span><strong class="menu-value">Apply</strong></button>
+          <button type="button"><span class="menu-icon restriction-menu" aria-hidden="true"></span><span class="menu-label">Restrictions</span><strong class="menu-value">Clear</strong></button>
+          <button type="button"><span class="menu-icon viewed-menu" aria-hidden="true"></span><span class="menu-label">Recently viewed</span><strong class="menu-value">View</strong></button>
+        </section>
+        <section class="profile-logout-zone">
+          <button class="logout-button" type="button" id="profileLogout"><span class="logout-icon" aria-hidden="true"></span>Log out</button>
+        </section>
+        <nav class="bottom-nav" aria-label="Main navigation">
+          <button type="button" data-view-link="market"><span class="nav-icon p2p-icon"></span>P2P</button>
+          <button type="button" data-view-link="orders"><span class="nav-icon orders-icon"></span>Orders</button>
+          <button type="button" data-view-link="wallet"><span class="nav-icon wallet-icon"></span>Wallet</button>
+          <button class="active" type="button" data-view-link="profile"><span class="nav-icon profile-icon"></span>Profile</button>
+        </nav>
+      </section>
+    </main>
+
+    <dialog class="trade-dialog" id="orderDialog">
+      <form method="dialog" class="dialog-shell">
+        <button class="dialog-close" value="close" aria-label="Close order"></button>
+        <div id="orderDialogContent"></div>
+      </form>
+    </dialog>
+
+    <dialog class="filter-dialog" id="filterDialog">
+      <form method="dialog" class="filter-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">
+          <h2>Filter</h2>
+          <button class="dialog-close" value="close" aria-label="Close filters"></button>
+        </div>
+        <fieldset class="filter-option-group">
+          <legend>Trade details</legend>
+          <label class="sheet-field amount-sheet-field">
+            <span>Amount</span>
+            <div class="amount-input-shell">
+              <b id="filterCurrencyPrefix">INR</b>
+              <input id="amountFilter" inputmode="decimal" type="number" min="0" placeholder="Any amount">
+            </div>
+          </label>
+          <div class="payment-filter-block">
+            <span>Pay with</span>
+            <select id="paymentSelect" class="sr-only"></select>
+            <div class="payment-choice-grid" id="paymentChoices"></div>
+          </div>
+        </fieldset>
+        <fieldset class="filter-option-group">
+          <legend>Show first</legend>
+          <label class="sort-choice">
+            <input type="radio" name="filterSort" value="price">
+            <span class="sort-dot"></span>
+            <span><strong>Best rate</strong><small>Lowest price</small></span>
+          </label>
+          <label class="sort-choice">
+            <input type="radio" name="filterSort" value="completion">
+            <span class="sort-dot"></span>
+            <span><strong>Most trusted</strong><small>High success rate</small></span>
+          </label>
+          <label class="sort-choice">
+            <input type="radio" name="filterSort" value="speed">
+            <span class="sort-dot"></span>
+            <span><strong>Most trades</strong><small>Experienced sellers</small></span>
+          </label>
+          <label class="sort-choice">
+            <input type="radio" name="filterSort" value="available">
+            <span class="sort-dot"></span>
+            <span><strong>Most available</strong><small>More crypto ready</small></span>
+          </label>
+        </fieldset>
+        <div class="button-row sheet-actions">
+          <button class="secondary-action" type="button" id="resetFilters">Reset</button>
+          <button class="primary-action" type="button" id="applyFilters">Apply</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="picker-dialog" id="pickerDialog">
+      <form method="dialog" class="picker-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">
+          <h2 id="pickerSheetTitle">Choose option</h2>
+          <button class="dialog-close" value="close" aria-label="Close picker"></button>
+        </div>
+        <div class="picker-options" id="pickerOptions"></div>
+      </form>
+    </dialog>
+
+    <dialog class="otp-dialog" id="otpPanel">
+      <form method="dialog" class="otp-sheet">
+        <div class="sheet-title">
+          <h2>Enter OTP</h2>
+          <button class="dialog-close" value="close" aria-label="Close OTP"></button>
+        </div>
+        <p id="otpHelp">Enter the 6-digit verification code.</p>
+        <label class="auth-field otp-field">
+          <span>Verification code</span>
+          <input id="otpCode" inputmode="numeric" maxlength="6" placeholder="6-digit code">
+        </label>
+        <button class="auth-primary compact" type="button" id="verifyOtp">Verify</button>
+      </form>
+    </dialog>
+
+    <dialog class="username-dialog" id="usernameDialog">
+      <form method="dialog" class="username-sheet">
+        <div class="sheet-title">
+          <h2>Edit username</h2>
+          <button class="dialog-close" value="close" aria-label="Close username editor"></button>
+        </div>
+        <p>Maximum 12 characters. You can edit your username once every 30 days.</p>
+        <label class="username-field">
+          <input id="usernameInput" maxlength="12" autocomplete="nickname" placeholder="Username">
+          <button class="primary-action compact" type="button" id="saveUsername">Save</button>
+        </label>
+        <p id="usernameHint">Use letters, numbers, or underscore.</p>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
